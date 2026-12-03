@@ -50,6 +50,7 @@ header.site{background:#fff;display:flex;align-items:center;justify-content:spac
 .viewbar{display:none;background:var(--ink);color:#fff;padding:12px 16px;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;font-weight:600}
 .viewbar b{font-family:var(--display);color:var(--yellow)}
 .viewing .viewbar{display:flex}
+.viewbar .pill:not(.or){color:var(--ink)}
 .viewing .edit-only{display:none!important}
 .viewing [data-m],.viewing [data-b],.viewing [data-ko],.viewing .swap{pointer-events:none}
 .toolbar{max-width:1240px;margin:22px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -581,9 +582,15 @@ const saveDev = ()=>{ try{ localStorage.setItem(KEY+"-dev", JSON.stringify(DEV))
 function withState(st, fn){ const keep=S; S=st; try{ return fn(); } finally { S=keep; } }
 const filledOf = st => withState(st, ()=> PM.filter(m=>res(m).r).length + KO.filter(k=>winner(k.id)).length);
 function setSync(txt, cls){ const el=document.getElementById("syncState"); el.textContent=txt; el.className="sync "+(cls||""); }
-let syncT=null, lastSent="";
+let syncT=null, lastSent="", syncing=null, again=false;
 function scheduleSync(){ clearTimeout(syncT); syncT=setTimeout(syncNow, 1200); }
-async function syncNow(){
+async function syncNow(){ // one request at a time, re-run once if something changed meanwhile
+  if(syncing){ again=true; return syncing; }
+  syncing = syncOnce();
+  try{ await syncing; } finally { syncing=null; }
+  if(again){ again=false; return syncNow(); }
+}
+async function syncOnce(){
   const name=(MINE.name||"").trim();
   if(!DEV.publish){ setSync("Non publié"); return; }
   if(!name){ setSync("Mets ton pseudo (en haut) pour apparaître ici", "err"); return; }
@@ -592,10 +599,10 @@ async function syncNow(){
   setSync("Envoi…");
   try{
     const r = await fetch(SB_URL+"/rest/v1/rpc/rwc_save",{method:"POST",headers:SBH,body:JSON.stringify({p_id:DEV.id,p_secret:DEV.secret,p_name:name,p_code:code,p_champion:champ,p_filled:filled})});
-    if(!r.ok) throw new Error(await r.text());
+    if(!r.ok){ setSync("Erreur d'envoi · réessaie", "err"); return; }
     lastSent=sig; setSync("✓ Publié", "ok");
     if(!document.getElementById("tab-all").classList.contains("hidden")) loadList();
-  }catch(e){ setSync("Hors ligne · réessai plus tard", "err"); }
+  }catch(e){ setSync("Hors ligne · envoi dès le retour du réseau", "err"); }
 }
 async function unpublish(){
   lastSent="";
