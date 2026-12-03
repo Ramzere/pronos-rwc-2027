@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pronos RWC 2027</title>
+<meta name="description" content="Fais tes pronostics de la Coupe du monde de rugby 2027 : poules, bonus, tableau final. Sauvegardé sur ton téléphone.">
+<meta name="theme-color" content="#FF4600">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pronos RWC">
+<meta property="og:title" content="Pronos RWC 2027">
+<meta property="og:description" content="Fais ton tableau de la Coupe du monde de rugby 2027 et partage-le.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<style>
+:root{
+  --orange:#FF4600; --peach:#FFECE5; --cream:#FAF9F5; --ink:#161616;
+  --teal:#22BDB4; --yellow:#F6D93B; --navy:#27455C; --grey:#696969;
+  --q:#5BE37D; --q3:#FF9F01;
+  --pA:#A556F0; --pB:#0AF071; --pC:#FF64A0; --pD:#05DBEB; --pE:#FF9F01; --pF:#5693FF;
+  --display:"Unbounded", "Arial Black", sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--peach);color:var(--ink);font-size:14px;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+.topbar{height:calc(6px + env(safe-area-inset-top));background:var(--orange)}
+header.site{background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(24px,env(safe-area-inset-right)) 12px max(24px,env(safe-area-inset-left));border-bottom:1px solid #f0d9cf}
+.brand{font-family:var(--display);font-weight:800;color:var(--orange);font-size:15px;letter-spacing:.02em;line-height:1.05}
+.brand small{display:block;font-family:Inter;font-weight:600;color:var(--grey);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.unofficial{font-size:11px;color:var(--grey);text-align:right}
+.hero{position:relative;background:var(--orange);color:#fff;text-align:center;padding:38px 16px 104px;overflow:hidden}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,48px);margin:0;letter-spacing:.01em}
+.hero p{margin:10px 0 0;font-size:14px;opacity:.95}
+.hero svg{position:absolute;left:0;bottom:-2px;width:100%;height:120px}
+.tabs-wrap{display:flex;justify-content:center;margin-top:-24px;position:relative;z-index:2;padding:0 12px}
+.tabs{display:flex;background:#fff;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.08);padding:4px}
+.tabs button{font-family:var(--display);font-weight:700;font-size:13px;padding:12px 20px;border-bottom:3px solid transparent}
+.tabs button.on{border-bottom-color:var(--orange)}
+.viewbar{display:none;background:var(--ink);color:#fff;padding:12px 16px;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;font-weight:600}
+.viewbar b{font-family:var(--display);color:var(--yellow)}
+.viewing .viewbar{display:flex}
+.viewing .edit-only{display:none!important}
+.viewing [data-m],.viewing [data-b],.viewing [data-ko],.viewing .swap{pointer-events:none}
+.toolbar{max-width:1240px;margin:22px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;background:#fff;white-space:nowrap}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.or{background:var(--orange);border-color:var(--orange);color:#fff}
+.pill.warn{border-color:var(--orange);color:var(--orange)}
+.name{border:1.5px solid #d9d2c8;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;background:#fff;width:170px;outline:none}
+.name:focus{border-color:var(--orange)}
+.progress{margin-left:auto;font-weight:600;font-size:13px;display:flex;align-items:center;gap:10px}
+.bar{width:140px;height:8px;background:#fff;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);transition:width .2s}
+.install{max-width:1240px;margin:14px auto 0;padding:0 16px;display:none}
+.install.show{display:block}
+.install div{background:#fff;border-left:4px solid var(--teal);border-radius:8px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.install button.x{font-size:18px;color:var(--grey);padding:0 4px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.poolnav{display:none}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12px;margin:6px 0 16px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.pools{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:18px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05);scroll-margin-top:70px}
+.card h2{margin:0;padding:14px 18px;font-family:var(--display);font-weight:800;font-size:20px;color:#000}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;font-weight:700;color:#555;text-transform:uppercase;padding:8px 4px;text-align:center}
+th:nth-child(2){text-align:left}
+td{padding:9px 4px;text-align:center;border-top:1px solid #f1efea;font-size:13px}
+td.team{text-align:left;font-family:var(--display);font-weight:700;font-size:12.5px;white-space:nowrap}
+td.pos{width:34px;position:relative;font-weight:700}
+td.pos::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:2px;background:var(--lc,transparent)}
+td.pts{font-weight:800}
+.flag{font-size:16px;margin-right:6px;vertical-align:-2px}
+.short{display:none}
+.swap{font-size:11px;color:var(--orange);font-weight:700;margin-left:6px;padding:2px 7px;border:1px solid var(--orange);border-radius:5px}
+.swap:hover{background:var(--orange);color:#fff}
+.matches{border-top:1px solid #f1efea;background:var(--cream);padding:6px 12px 12px}
+.matches h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);margin:8px 2px 6px}
+.m{background:#fff;border:1px solid #eee8e0;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.meta{font-size:11px;color:var(--grey);margin-bottom:6px}
+.row{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch}
+.tb{border:1.5px solid #e4ded6;border-radius:7px;padding:8px;min-height:42px;font-family:var(--display);font-weight:700;font-size:11.5px;text-align:left;display:flex;align-items:center;gap:4px;min-width:0;transition:background .12s,border-color .12s}
+.tb.away{justify-content:flex-end;text-align:right}
+.tb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(hover:hover){.tb:hover{border-color:var(--orange)}.dr:hover{border-color:var(--navy)}}
+.tb.win{background:var(--orange);border-color:var(--orange);color:#fff}
+.tb.lose{opacity:.55}
+.tb.draw{background:var(--navy);border-color:var(--navy);color:#fff}
+.dr{border:1.5px solid #e4ded6;border-radius:7px;padding:0 10px;font-weight:700;font-size:11px}
+.dr.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.bon{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.bon div{display:flex;gap:6px;flex-wrap:wrap}
+.bon div:last-child{justify-content:flex-end}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:6px 12px;border:1.5px solid #d9d2c8;color:#555;background:#fff}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.bd.on{background:var(--yellow);border-color:var(--yellow);color:#000}
+.chip:disabled{opacity:.3;cursor:not-allowed}
+.pts-tag{font-size:10px;font-family:Inter;font-weight:700;margin-left:auto;padding-left:4px;opacity:.9}
+.tb.away .pts-tag{margin-left:0;margin-right:auto;padding-left:0;padding-right:4px}
+.thirds{margin-top:22px}
+.thirds h2{background:var(--ink);color:#fff}
+.note{font-size:12px;color:var(--grey);padding:8px 18px 14px}
+.champ{display:none;text-align:center;background:var(--ink);color:#fff;border-radius:12px;padding:22px;margin-bottom:20px}
+.champ.show{display:block}
+.champ small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+.champ .who{font-family:var(--display);font-weight:800;font-size:clamp(24px,5vw,38px);margin:6px 0 14px}
+.rounds{display:none}
+.bracket-scroll{overflow-x:auto;padding-bottom:10px}
+.bracket{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:22px;min-width:960px}
+.col{display:flex;flex-direction:column}
+.col h3{font-family:var(--display);font-weight:800;font-size:14px;margin:0 0 10px;color:var(--orange);text-align:center}
+.col .stack{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.ko{background:#fff;border-radius:9px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ko .meta{display:flex;justify-content:space-between;gap:6px}
+.ko .meta b{color:var(--ink)}
+.ko .next{font-size:10.5px;color:var(--grey);margin-top:6px;text-align:right}
+.kt{display:flex;align-items:center;width:100%;border:1.5px solid #e4ded6;border-radius:7px;padding:8px;min-height:42px;margin-top:5px;font-family:var(--display);font-weight:700;font-size:11.5px;text-align:left}
+@media(hover:hover){.kt:hover:not(:disabled){border-color:var(--orange)}}
+.kt.win{background:var(--orange);border-color:var(--orange);color:#fff}
+.kt.lose{opacity:.45;text-decoration:line-through}
+.kt.tbd{font-family:Inter;font-weight:600;color:#9a948c;border-style:dashed;cursor:default}
+.kt .seed{margin-left:auto;font-family:Inter;font-size:10px;font-weight:600;opacity:.75}
+.col-F .ko{border:2px solid var(--orange)}
+.bronze{margin-top:26px}
+.bronze h3{color:var(--navy)!important}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;font-size:13px;transition:transform .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{background:var(--orange);color:#fff;text-align:center;padding:22px 16px calc(22px + env(safe-area-inset-bottom));font-size:12px;line-height:1.5}
+footer b{font-family:var(--display)}
+.hidden{display:none!important}
+
+/* ---------- phone ---------- */
+@media(max-width:760px){
+  header.site{padding:10px 14px}
+  .hero{padding:26px 14px 90px}
+  .hero svg{height:96px}
+  .toolbar{margin-top:16px;padding:0 12px;gap:8px}
+  .name{flex:1 1 100%;min-width:0;width:auto}
+  .toolbar .pill{flex:1 1 0;text-align:center;padding:11px 8px}
+  #share{flex:2 1 0}
+  .progress{margin-left:0;width:100%}
+  .bar{flex:1}
+  .tabs button{padding:12px 16px;font-size:12px}
+  main{padding:12px 10px 48px}
+  .poolnav{display:flex;gap:6px;position:sticky;top:0;z-index:20;background:var(--peach);padding:10px 0;margin:0 -10px 8px;padding-left:10px;padding-right:10px;overflow-x:auto;scrollbar-width:none}
+  .poolnav a{flex:1;min-width:46px;text-align:center;text-decoration:none;color:#000;font-family:var(--display);font-weight:800;font-size:13px;padding:9px 0;border-radius:8px;background:var(--c)}
+  .poolnav a.k3{background:var(--ink);color:#fff;min-width:56px}
+  .pools{grid-template-columns:1fr;gap:14px}
+  .card h2{font-size:17px;padding:12px 14px}
+  .legend{font-size:11px}
+  td.team{font-size:12px}
+  .hide-s{display:none}
+  .matches{padding:4px 8px 10px}
+  .long{display:none}.short{display:inline}
+  .tb{font-size:11px;padding:8px 6px}
+  .flag{font-size:15px;margin-right:4px}
+  .rounds{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:0;z-index:20;background:var(--peach);padding:10px 0}
+  .rounds button{flex:1;font-family:var(--display);font-weight:700;font-size:11.5px;background:#fff;border-radius:8px;padding:11px 4px;border:1.5px solid #e4ded6}
+  .rounds button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+  .rounds button i{font-style:normal;display:block;font-family:Inter;font-size:10px;font-weight:600;opacity:.8;margin-top:2px}
+  .bracket-scroll{overflow:visible}
+  .bracket{display:block;min-width:0}
+  .col{display:none}
+  .col.cur{display:flex}
+  .col h3{display:none}
+  .col .stack{gap:12px}
+  .bronze h3{display:block!important;margin:0 0 10px}
+  .champ{padding:18px}
+}
+@media(min-width:761px){.rounds{display:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header class="site">
+  <div class="brand">PRONOS RWC 2027<small>Mon tableau prévisionnel</small></div>
+  <div class="unofficial">Outil de fans<br>non officiel</div>
+</header>
+<div class="viewbar"><span>Tableau de <b id="viewName">quelqu'un</b> · lecture seule</span><button class="pill or" id="exitView">Faire mes pronos</button></div>
+
+<section class="hero">
+  <h1>MES PRONOSTICS</h1>
+  <p>Coupe du monde de rugby · Australie · 1 oct. – 13 nov. 2027</p>
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="4" fill="#F6D93B"/><circle cx="17" cy="17" r="2.5" fill="#F6D93B"/></pattern>
+      <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="14" fill="#F6D93B"/></pattern>
+    </defs>
+    <path d="M0 70 C 260 120, 520 10, 820 55 S 1260 20, 1440 30 L1440 120 L0 120Z" fill="#22BDB4"/>
+    <path d="M0 70 C 260 120, 520 10, 820 55 S 1260 20, 1440 30 L1440 60 C 1240 55, 1050 95, 820 85 S 300 140, 0 100Z" fill="url(#dots)"/>
+    <path d="M0 100 C 300 140, 600 80, 820 85 S 1240 55, 1440 60 L1440 120 L0 120Z" fill="url(#stripes)"/>
+    <path d="M0 108 C 320 135, 620 98, 840 100 S 1250 80, 1440 86 L1440 120 L0 120Z" fill="#FFECE5"/>
+  </svg>
+</section>
+
+<div class="tabs-wrap"><div class="tabs">
+  <button data-tab="pools" class="on">Poules</button>
+  <button data-tab="ko">Phase finale</button>
+</div></div>
+
+<div class="toolbar">
+  <input class="name edit-only" id="name" placeholder="Ton pseudo" maxlength="24" autocomplete="nickname">
+  <button class="pill or edit-only" id="share">Partager mon tableau</button>
+  <button class="pill dark edit-only" id="auto">Favoris</button>
+  <button class="pill warn edit-only" id="reset">Tout effacer</button>
+  <div class="progress"><span id="prog">0/52 matchs</span><div class="bar"><i id="progbar" style="width:0"></i></div></div>
+</div>
+<div class="install edit-only" id="install"><div><span id="installTxt"></span><span><button class="pill or hidden" id="installBtn">Installer</button> <button class="x" id="installX" aria-label="Fermer">×</button></span></div></div>
+
+<main>
+  <section id="tab-pools">
+    <nav class="poolnav" id="poolnav"></nav>
+    <div class="legend">
+      <span style="--c:var(--q)">1er et 2e qualifiés</span>
+      <span style="--c:var(--q3)">Meilleur 3e qualifié</span>
+      <span style="--c:var(--teal)">BO = bonus offensif (4 essais)</span>
+      <span style="--c:var(--yellow)">BD = bonus défensif (défaite ≤ 7 pts)</span>
+    </div>
+    <div class="pools" id="pools"></div>
+    <div class="card thirds" id="pool-3">
+      <h2>Classement des 3es</h2>
+      <table><thead><tr><th>#</th><th>Équipe</th><th>Poule</th><th>Pts</th><th></th></tr></thead><tbody id="thirds"></tbody></table>
+      <div class="note">Les 4 meilleurs 3es vont en huitièmes. Pas de scores ici : en cas d'égalité de points non tranchée par la confrontation directe, départage avec ▲.</div>
+    </div>
+  </section>
+
+  <section id="tab-ko" class="hidden">
+    <div class="champ" id="champ"><small id="champLbl">Mon champion du monde 2027</small><div class="who" id="champName"></div><button class="pill or edit-only" id="share2">Partager mon tableau</button></div>
+    <div class="rounds" id="rounds"></div>
+    <div class="bracket-scroll"><div class="bracket" id="bracket"></div></div>
+  </section>
+</main>
+
+<footer><b>PRONOS RWC 2027</b><br>Outil de fans non affilié à World Rugby. Horaires en heure locale australienne.<br>Tes pronos restent enregistrés sur cet appareil.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const T = {
+  NZL:["Nouvelle-Zélande","🇳🇿","N-Zélande"], AUS:["Australie","🇦🇺"], CHI:["Chili","🇨🇱"], HKG:["Hong Kong Chine","🇭🇰","Hong Kong"],
+  RSA:["Afrique du Sud","🇿🇦","Afr. du Sud"], ITA:["Italie","🇮🇹"], GEO:["Géorgie","🇬🇪"], ROU:["Roumanie","🇷🇴"],
+  ARG:["Argentine","🇦🇷"], FIJ:["Fidji","🇫🇯"], ESP:["Espagne","🇪🇸"], CAN:["Canada","🇨🇦"],
+  IRL:["Irlande","🇮🇪"], SCO:["Écosse","🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}"], URU:["Uruguay","🇺🇾"], POR:["Portugal","🇵🇹"],
+  FRA:["France","🇫🇷"], JPN:["Japon","🇯🇵"], USA:["États-Unis","🇺🇸"], SAM:["Samoa","🇼🇸"],
+  ENG:["Angleterre","🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}"], WAL:["Pays de Galles","🏴\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}","Galles"], TGA:["Tonga","🇹🇴"], ZIM:["Zimbabwe","🇿🇼"]
+};
+const ALL = Object.keys(T);
+// approximate strength order, only used by the "Favoris" button
+const STRENGTH = ["RSA","NZL","ENG","IRL","FRA","ARG","AUS","SCO","FIJ","ITA","JPN","WAL","GEO","ESP","URU","TGA","USA","SAM","CHI","ROU","POR","CAN","ZIM","HKG"];
+const POOLS = {
+  A:["NZL","AUS","CHI","HKG"], B:["RSA","ITA","GEO","ROU"], C:["ARG","FIJ","ESP","CAN"],
+  D:["IRL","SCO","URU","POR"], E:["FRA","JPN","USA","SAM"], F:["ENG","WAL","TGA","ZIM"]
+};
+const M = (p,h,a,d,t,v)=>({p,h,a,d,t,v});
+const PM = [
+  M("A","AUS","HKG","Ven 1 oct","18:45","Perth Stadium"),
+  M("A","NZL","CHI","Sam 2 oct","13:15","Perth Stadium"),
+  M("A","AUS","NZL","Sam 9 oct","17:10","Stadium Australia, Sydney"),
+  M("A","CHI","HKG","Sam 9 oct","20:15","North Queensland Stadium, Townsville"),
+  M("A","NZL","HKG","Ven 15 oct","17:15","Docklands Stadium, Melbourne"),
+  M("A","AUS","CHI","Sam 16 oct","15:10","Brisbane Stadium"),
+  M("B","RSA","ITA","Dim 3 oct","14:15","Adelaide Oval"),
+  M("B","GEO","ROU","Dim 3 oct","20:15","North Queensland Stadium, Townsville"),
+  M("B","RSA","GEO","Dim 10 oct","16:45","Brisbane Stadium"),
+  M("B","ITA","ROU","Lun 11 oct","19:45","Sydney Football Stadium"),
+  M("B","ITA","GEO","Dim 17 oct","12:15","Newcastle Stadium"),
+  M("B","RSA","ROU","Dim 17 oct","19:15","Perth Stadium"),
+  M("C","FIJ","ESP","Lun 4 oct","14:15","Newcastle Stadium"),
+  M("C","ARG","CAN","Lun 4 oct","18:45","Brisbane Stadium"),
+  M("C","FIJ","CAN","Dim 10 oct","12:15","Adelaide Oval"),
+  M("C","ARG","ESP","Dim 10 oct","15:15","Docklands Stadium, Melbourne"),
+  M("C","ARG","FIJ","Sam 16 oct","13:15","Adelaide Oval"),
+  M("C","ESP","CAN","Sam 16 oct","20:15","North Queensland Stadium, Townsville"),
+  M("D","SCO","URU","Dim 3 oct","17:15","Docklands Stadium, Melbourne"),
+  M("D","IRL","POR","Lun 4 oct","17:15","Sydney Football Stadium"),
+  M("D","IRL","SCO","Dim 10 oct","17:45","Perth Stadium"),
+  M("D","URU","POR","Lun 11 oct","17:15","Newcastle Stadium"),
+  M("D","IRL","URU","Dim 17 oct","14:45","Docklands Stadium, Melbourne"),
+  M("D","SCO","POR","Dim 17 oct","16:15","Brisbane Stadium"),
+  M("E","FRA","USA","Sam 2 oct","17:45","Docklands Stadium, Melbourne"),
+  M("E","JPN","SAM","Dim 3 oct","12:15","Newcastle Stadium"),
+  M("E","USA","SAM","Sam 9 oct","12:15","Perth Stadium"),
+  M("E","FRA","JPN","Sam 9 oct","18:45","Brisbane Stadium"),
+  M("E","JPN","USA","Ven 15 oct","20:00","Adelaide Oval"),
+  M("E","FRA","SAM","Dim 17 oct","19:45","Sydney Football Stadium"),
+  M("F","WAL","ZIM","Sam 2 oct","12:15","Adelaide Oval"),
+  M("F","ENG","TGA","Sam 2 oct","20:15","Brisbane Stadium"),
+  M("F","WAL","TGA","Ven 8 oct","18:15","Docklands Stadium, Melbourne"),
+  M("F","ENG","ZIM","Ven 8 oct","20:15","Adelaide Oval"),
+  M("F","TGA","ZIM","Ven 15 oct","20:15","North Queensland Stadium, Townsville"),
+  M("F","ENG","WAL","Sam 16 oct","19:45","Stadium Australia, Sydney"),
+];
+PM.forEach((m,i)=>m.id=m.p+(PM.filter((x,j)=>j<i&&x.p===m.p).length+1));
+
+// best-third permutation table (World Rugby): pool of the 3rd facing A1,B1,C1,D1
+const PERM = {
+  ABCD:"CDAB", ABCE:"CEAB", ABCF:"CFAB", ABDE:"EDAB", ABDF:"FDAB", ABEF:"EFAB", ACDE:"CDAE", ACDF:"CDAF",
+  ACEF:"CEAF", ADEF:"EDAF", BCDE:"CDEB", BCDF:"CDFB", BCEF:"CEFB", BDEF:"EDFB", CDEF:"CDEF"
+};
+const KO = [
+  {id:"R1",r:"R16",a:{pos:"C",n:2},b:{pos:"F",n:2},d:"Sam 23 oct",t:"14:15",v:"Sydney Football Stadium"},
+  {id:"R2",r:"R16",a:{pos:"A",n:1},b:{third:"A",lbl:"C/E/F"},d:"Sam 23 oct",t:"15:45",v:"Brisbane Stadium"},
+  {id:"R3",r:"R16",a:{pos:"E",n:1},b:{pos:"D",n:2},d:"Sam 23 oct",t:"19:15",v:"Docklands Stadium, Melbourne"},
+  {id:"R4",r:"R16",a:{pos:"B",n:1},b:{third:"B",lbl:"D/E/F"},d:"Sam 23 oct",t:"18:45",v:"Perth Stadium"},
+  {id:"R5",r:"R16",a:{pos:"C",n:1},b:{third:"C",lbl:"A/E/F"},d:"Dim 24 oct",t:"14:15",v:"Sydney Football Stadium"},
+  {id:"R6",r:"R16",a:{pos:"D",n:1},b:{third:"D",lbl:"B/E/F"},d:"Dim 24 oct",t:"16:45",v:"Docklands Stadium, Melbourne"},
+  {id:"R7",r:"R16",a:{pos:"A",n:2},b:{pos:"E",n:2},d:"Dim 24 oct",t:"18:15",v:"Brisbane Stadium"},
+  {id:"R8",r:"R16",a:{pos:"F",n:1},b:{pos:"B",n:2},d:"Dim 24 oct",t:"18:45",v:"Perth Stadium"},
+  {id:"Q1",r:"QF",a:{w:"R2"},b:{w:"R4"},d:"Sam 30 oct",t:"16:45",v:"Stadium Australia, Sydney"},
+  {id:"Q2",r:"QF",a:{w:"R1"},b:{w:"R3"},d:"Sam 30 oct",t:"18:45",v:"Brisbane Stadium"},
+  {id:"Q3",r:"QF",a:{w:"R5"},b:{w:"R6"},d:"Dim 31 oct",t:"16:00",v:"Brisbane Stadium"},
+  {id:"Q4",r:"QF",a:{w:"R7"},b:{w:"R8"},d:"Dim 31 oct",t:"20:00",v:"Stadium Australia, Sydney"},
+  {id:"S1",r:"SF",a:{w:"Q1"},b:{w:"Q2"},d:"Ven 5 nov",t:"20:00",v:"Stadium Australia, Sydney"},
+  {id:"S2",r:"SF",a:{w:"Q3"},b:{w:"Q4"},d:"Sam 6 nov",t:"20:00",v:"Stadium Australia, Sydney"},
+  {id:"BR",r:"F",a:{l:"S1"},b:{l:"S2"},d:"Ven 12 nov",t:"19:45",v:"Stadium Australia, Sydney"},
+  {id:"FI",r:"F",a:{w:"S1"},b:{w:"S2"},d:"Sam 13 nov",t:"20:00",v:"Stadium Australia, Sydney"},
+];
+const KOI = Object.fromEntries(KO.map(k=>[k.id,k]));
+const RLBL = {R1:"8e 1",R2:"8e 2",R3:"8e 3",R4:"8e 4",R5:"8e 5",R6:"8e 6",R7:"8e 7",R8:"8e 8",Q1:"QF 1",Q2:"QF 2",Q3:"QF 3",Q4:"QF 4",S1:"Demie 1",S2:"Demie 2",FI:"Finale",BR:"Petite finale"};
+const NEXT = {}; KO.forEach(k=>[k.a,k.b].forEach(s=>{ if(s.w) NEXT[s.w]=k.id; }));
+const ROUNDS = [["R16","8es"],["QF","Quarts"],["SF","Demies"],["F","Finale"]];
+
+// ---------- state ----------
+const KEY="pronos-rwc-2027-v1";
+const fresh = ()=>({pm:{}, ko:{}, tie:{}, third:"ABCDEF", name:""});
+let MINE, S, VIEW=false, curRound=null;
+try{ MINE = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY))||{}); }catch(e){ MINE = fresh(); }
+S = MINE;
+function save(){ if(VIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(MINE)); }catch(e){} }
+if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+// ---------- share link encoding ----------
+const B32="0123456789abcdefghijklmnopqrstuv";
+function encode(st){
+  const pm = PM.map(m=>{ const s=st.pm[m.id]||{}; const r={h:1,a:2,d:3}[s.r]||0;
+    const bd=(s.r==="h"&&s.bda)||(s.r==="a"&&s.bdh)?1:0; return B32[r*8+(s.boh?4:0)+(s.boa?2:0)+bd]; }).join("");
+  const ko = KO.map(k=>{ const c=st.ko[k.id]; return c&&ALL.includes(c)?B32[ALL.indexOf(c)]:"-"; }).join("");
+  const tie = Object.keys(POOLS).map(p=>(st.tie[p]||POOLS[p]).map(c=>POOLS[p].indexOf(c)).join("")).join("");
+  return ["1",pm,ko,tie,st.third,encodeURIComponent(st.name||"")].join("~");
+}
+function decode(str){
+  const parts=str.split("~"); if(parts[0]!=="1"||parts.length<6) return null;
+  const [,pm,ko,tie,third]=parts, name=decodeURIComponent(parts.slice(5).join("~"));
+  if(pm.length!==PM.length||ko.length!==KO.length||tie.length!==24||!/^[A-F]{6}$/.test(third)) return null;
+  const st=fresh(); st.third=third; st.name=name.slice(0,24);
+  PM.forEach((m,i)=>{ const v=B32.indexOf(pm[i]); if(v<=0) return; const r=[null,"h","a","d"][v>>3]; if(!r) return;
+    const s={r, boh:!!(v&4), boa:!!(v&2)}; if(r==="h"&&v&1) s.bda=true; if(r==="a"&&v&1) s.bdh=true; st.pm[m.id]=s; });
+  KO.forEach((k,i)=>{ const v=B32.indexOf(ko[i]); if(v>=0&&v<ALL.length) st.ko[k.id]=ALL[v]; });
+  Object.keys(POOLS).forEach((p,i)=>{ const o=tie.slice(i*4,i*4+4).split("").map(d=>POOLS[p][+d]); if(new Set(o).size===4&&o.every(Boolean)) st.tie[p]=o; });
+  return st;
+}
+function readHash(){
+  const h=location.hash.match(/^#p=(.+)$/);
+  const st = h ? decode(h[1]) : null;
+  VIEW = !!st; S = st || MINE;
+  document.body.classList.toggle("viewing",VIEW);
+  if(VIEW) document.getElementById("viewName").textContent = S.name || "quelqu'un";
+  curRound=null; render();
+}
+
+// ---------- pool logic ----------
+const res = m => S.pm[m.id] || {};
+const poolMatches = p => PM.filter(m=>m.p===p);
+const poolDone = p => poolMatches(p).every(m=>res(m).r);
+const allDone = ()=>Object.keys(POOLS).every(poolDone);
+function matchPts(m){
+  const s=res(m); let h=0,a=0; if(!s.r) return null;
+  if(s.r==="h"){h=4; if(s.bda)a++;} else if(s.r==="a"){a=4; if(s.bdh)h++;} else {h=2;a=2;}
+  if(s.boh)h++; if(s.boa)a++; return {h,a};
+}
+const order = p => S.tie[p] || POOLS[p];
+function standings(p){
+  const rows = Object.fromEntries(POOLS[p].map(c=>[c,{c,J:0,G:0,N:0,P:0,BO:0,BD:0,pts:0}]));
+  for(const m of poolMatches(p)){
+    const s=res(m), pt=matchPts(m); if(!pt) continue;
+    const H=rows[m.h], A=rows[m.a]; H.J++; A.J++;
+    if(s.r==="h"){H.G++;A.P++;} else if(s.r==="a"){A.G++;H.P++;} else {H.N++;A.N++;}
+    if(s.boh)H.BO++; if(s.boa)A.BO++;
+    if(s.r==="h"&&s.bda)A.BD++; if(s.r==="a"&&s.bdh)H.BD++;
+    H.pts+=pt.h; A.pts+=pt.a;
+  }
+  const ord=order(p), list=Object.values(rows), groups={};
+  list.forEach(r=>(groups[r.pts]=groups[r.pts]||[]).push(r));
+  list.forEach(r=>{ // head-to-head mini-league among teams level on points
+    const g=groups[r.pts]; r.h2h=0; if(g.length<2) return;
+    const set=new Set(g.map(x=>x.c));
+    for(const m of poolMatches(p)){
+      const s=res(m); if(!s.r||!set.has(m.h)||!set.has(m.a)) continue;
+      if(m.h===r.c) r.h2h += s.r==="h"?4:s.r==="d"?2:0;
+      if(m.a===r.c) r.h2h += s.r==="a"?4:s.r==="d"?2:0;
+    }
+  });
+  list.sort((x,y)=> y.pts-x.pts || y.h2h-x.h2h || ord.indexOf(x.c)-ord.indexOf(y.c));
+  list.forEach((r,i)=>{ r.tieUp = i>0 && list[i-1].pts===r.pts && list[i-1].h2h===r.h2h && r.J>0; });
+  return list;
+}
+function thirdsTable(){
+  const list = Object.keys(POOLS).map(p=>{const st=standings(p); return {p, c:st[2].c, pts:st[2].pts, done:poolDone(p)};});
+  list.sort((x,y)=> y.pts-x.pts || S.third.indexOf(x.p)-S.third.indexOf(y.p));
+  list.forEach((r,i)=>{ r.tieUp = i>0 && list[i-1].pts===r.pts; });
+  return list;
+}
+
+// ---------- knockout logic ----------
+function slotTeam(sl){
+  if(sl.pos) return poolDone(sl.pos) ? standings(sl.pos)[sl.n-1].c : null;
+  if(sl.third){
+    if(!allDone()) return null;
+    const q=thirdsTable().slice(0,4).map(r=>r.p).sort().join("");
+    return standings(PERM[q]["ABCD".indexOf(sl.third)])[2].c;
+  }
+  if(sl.w) return winner(sl.w);
+  if(sl.l){ const w=winner(sl.l); if(!w) return null; const [a,b]=teams(sl.l); return w===a?b:a; }
+}
+function slotLabel(sl){
+  if(sl.pos) return (sl.n===1?"1er":"2e")+" poule "+sl.pos;
+  if(sl.third) return "3e poule "+sl.lbl;
+  if(sl.w) return "Vainqueur "+RLBL[sl.w];
+  if(sl.l) return "Perdant "+RLBL[sl.l];
+}
+const teams = id => [slotTeam(KOI[id].a), slotTeam(KOI[id].b)];
+function winner(id){ const w=S.ko[id]; if(!w) return null; const [a,b]=teams(id); return a&&b&&(w===a||w===b) ? w : null; }
+function seedOf(c){
+  for(const p in POOLS){ if(!POOLS[p].includes(c)) continue; if(!poolDone(p)) return ""; return (standings(p).findIndex(r=>r.c===c)+1)+p; }
+  return "";
+}
+
+// ---------- render ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tn=c=>`<span class="flag">${T[c][1]}</span>${T[c][2]?`<span class="long">${esc(T[c][0])}</span><span class="short">${esc(T[c][2])}</span>`:esc(T[c][0])}`;
+const tnFull=c=>`<span class="flag">${T[c][1]}</span>${esc(T[c][0])}`;
+
+function renderPools(){
+  const done=allDone();
+  const thirdsQ = done ? new Set(thirdsTable().slice(0,4).map(r=>r.c)) : new Set();
+  document.getElementById("poolnav").innerHTML = Object.keys(POOLS).map(p=>`<a href="#pool-${p}" style="--c:var(--p${p})">${p}</a>`).join("")+`<a href="#pool-3" class="k3">3es</a>`;
+  document.getElementById("pools").innerHTML = Object.keys(POOLS).map(p=>{
+    const st=standings(p), pd=poolDone(p);
+    const rows=st.map((r,i)=>{
+      const lc = !(pd||r.J) ? "transparent" : i<2 ? "var(--q)" : (i===2 && thirdsQ.has(r.c)) ? "var(--q3)" : "transparent";
+      const sw = r.tieUp && pd ? `<button class="swap" title="Passer devant (égalité)" data-swp="${p}" data-a="${r.c}" data-b="${st[i-1].c}">▲</button>` : "";
+      return `<tr><td class="pos" style="--lc:${lc}">${i+1}</td><td class="team">${tnFull(r.c)}${sw}</td><td>${r.J}</td><td class="hide-s">${r.G}</td><td class="hide-s">${r.N}</td><td class="hide-s">${r.P}</td><td>${r.BO}</td><td>${r.BD}</td><td class="pts">${r.pts}</td></tr>`;
+    }).join("");
+    const ms=poolMatches(p).map(m=>{
+      const s=res(m), pt=matchPts(m);
+      const cls=side=> !s.r?"": s.r==="d"?"draw": s.r===side?"win":"lose";
+      const tag=v=> pt?`<span class="pts-tag">+${v}</span>`:"";
+      return `<div class="m">
+        <div class="meta">${m.d} · ${m.t} · ${esc(m.v)}</div>
+        <div class="row">
+          <button class="tb ${cls("h")}" data-m="${m.id}" data-r="h"><span class="nm">${tn(m.h)}</span>${tag(pt?.h)}</button>
+          <button class="dr ${s.r==="d"?"on":""}" data-m="${m.id}" data-r="d" title="Match nul">Nul</button>
+          <button class="tb away ${cls("a")}" data-m="${m.id}" data-r="a">${tag(pt?.a)}<span class="nm">${tn(m.a)}</span></button>
+        </div>
+        <div class="bon">
+          <div><button class="chip ${s.boh?"on":""}" data-b="${m.id}" data-k="boh" ${s.r?"":"disabled"}>BO</button><button class="chip bd ${s.bdh&&s.r==="a"?"on":""}" data-b="${m.id}" data-k="bdh" ${s.r==="a"?"":"disabled"}>BD</button></div>
+          <div><button class="chip bd ${s.bda&&s.r==="h"?"on":""}" data-b="${m.id}" data-k="bda" ${s.r==="h"?"":"disabled"}>BD</button><button class="chip ${s.boa?"on":""}" data-b="${m.id}" data-k="boa" ${s.r?"":"disabled"}>BO</button></div>
+        </div>
+      </div>`;
+    }).join("");
+    return `<div class="card" id="pool-${p}"><h2 style="background:var(--p${p})">Poule ${p}</h2>
+      <table><thead><tr><th>#</th><th>Équipe</th><th>J</th><th class="hide-s">G</th><th class="hide-s">N</th><th class="hide-s">P</th><th>BO</th><th>BD</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="matches"><h3>Matchs</h3>${ms}</div></div>`;
+  }).join("");
+
+  const th=thirdsTable();
+  document.getElementById("thirds").innerHTML = th.map((r,i)=>{
+    const lc = done ? (i<4?"var(--q3)":"transparent") : "transparent";
+    const sw = r.tieUp && r.done && th[i-1].done ? `<button class="swap" data-swt="${r.p}" data-b="${th[i-1].p}">▲</button>` : "";
+    return `<tr><td class="pos" style="--lc:${lc}">${i+1}</td><td class="team">${r.done?tnFull(r.c):`<span style="color:#aaa;font-family:Inter;font-weight:600">Poule ${r.p} incomplète</span>`}${sw}</td><td>${r.p}</td><td class="pts">${r.done?r.pts:"–"}</td><td>${done?(i<4?"<b style='color:var(--q3)'>Qualifié</b>":"<span style='color:#aaa'>Éliminé</span>"):""}</td></tr>`;
+  }).join("");
+}
+
+function koCard(id){
+  const k=KOI[id], [a,b]=teams(id), w=winner(id);
+  const btn=(c,sl)=>{
+    if(!c) return `<button class="kt tbd" disabled>${slotLabel(sl)}</button>`;
+    const st = w ? (w===c?"win":"lose") : "", sd = seedOf(c);
+    return `<button class="kt ${st}" data-ko="${id}" data-t="${c}" ${a&&b?"":"disabled"}>${tnFull(c)}${sd?`<span class="seed">${sd}</span>`:""}</button>`;
+  };
+  const nx = NEXT[id] ? `<div class="next">→ ${RLBL[NEXT[id]]}</div>` : "";
+  return `<div class="ko"><div class="meta"><b>${RLBL[id]}</b><span>${k.d} · ${k.t}</span></div>
+    <div class="meta" style="margin-bottom:0">${esc(k.v)}</div>${btn(a,k.a)}${btn(b,k.b)}${nx}</div>`;
+}
+function roundIds(r){ return KO.filter(k=>k.r===r).map(k=>k.id); }
+function renderKO(){
+  if(!curRound) curRound = (ROUNDS.find(([r])=>roundIds(r).some(id=>{const [a,b]=teams(id); return a&&b&&!winner(id);}))||ROUNDS[0])[0];
+  document.getElementById("rounds").innerHTML = ROUNDS.map(([r,l])=>{
+    const ids=roundIds(r), n=ids.filter(winner).length;
+    return `<button data-round="${r}" class="${r===curRound?"on":""}">${l}<i>${n}/${ids.length}</i></button>`;
+  }).join("");
+  const col=(r,title,ids,inner)=>`<div class="col col-${r} ${r===curRound?"cur":""}"><h3>${title}</h3><div class="stack">${inner||ids.map(koCard).join("")}</div></div>`;
+  document.getElementById("bracket").innerHTML =
+    col("R16","Huitièmes",["R2","R4","R1","R3","R5","R6","R7","R8"]) +
+    col("QF","Quarts",["Q1","Q2","Q3","Q4"]) +
+    col("SF","Demies",["S1","S2"]) +
+    col("F","Finale",null,`<div>${koCard("FI")}<div class="bronze"><h3>Petite finale</h3>${koCard("BR")}</div></div>`);
+  const ch=winner("FI");
+  document.getElementById("champ").classList.toggle("show",!!ch);
+  document.getElementById("champLbl").textContent = VIEW ? `Champion du monde selon ${S.name||"ce tableau"}` : "Mon champion du monde 2027";
+  if(ch) document.getElementById("champName").innerHTML=`🏆 ${tnFull(ch)}`;
+}
+function renderProgress(){
+  const n = PM.filter(m=>res(m).r).length + KO.filter(k=>winner(k.id)).length;
+  document.getElementById("prog").textContent = `${n}/52 matchs`;
+  document.getElementById("progbar").style.width = (n/52*100)+"%";
+}
+function render(){
+  renderPools(); renderKO(); renderProgress();
+  const nm=document.getElementById("name"); if(document.activeElement!==nm) nm.value=MINE.name||"";
+}
+
+// ---------- toast / share ----------
+let tt; function toast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),2600); }
+async function share(){
+  if(!MINE.name){ const n=prompt("Ton pseudo (affiché sur ton tableau partagé) :",""); if(n===null) return; MINE.name=n.trim().slice(0,24); save(); render(); }
+  const url = location.href.split("#")[0] + "#p=" + encode(MINE);
+  const ch = (()=>{ const s=S; S=MINE; const w=winner("FI"); S=s; return w; })();
+  const text = ch ? `Mon champion du monde 2027 : ${T[ch][0]} ${T[ch][1]} — regarde mon tableau et fais le tien !` : "Regarde mes pronos pour la Coupe du monde de rugby 2027 et fais les tiens !";
+  if(navigator.share){ try{ await navigator.share({title:"Pronos RWC 2027", text, url}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(url); toast("Lien copié ! Colle-le où tu veux."); }
+  catch(e){ prompt("Copie ce lien :", url); }
+}
+
+// ---------- events ----------
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t) return;
+  const d=t.dataset;
+  if(d.tab){
+    document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b===t));
+    document.getElementById("tab-pools").classList.toggle("hidden",d.tab!=="pools");
+    document.getElementById("tab-ko").classList.toggle("hidden",d.tab!=="ko");
+    return;
+  }
+  if(d.round){ curRound=d.round; renderKO(); return; }
+  if(VIEW) return;
+  if(d.m){
+    const s=S.pm[d.m]||{};
+    if(s.r===d.r) delete S.pm[d.m];
+    else { s.r=d.r; if(s.r!=="a") s.bdh=false; if(s.r!=="h") s.bda=false; S.pm[d.m]=s; }
+    save(); render(); return;
+  }
+  if(d.b && d.k){ const s=S.pm[d.b]; if(!s) return; s[d.k]=!s[d.k]; save(); render(); return; }
+  if(d.swp){ const o=[...order(d.swp)], i=o.indexOf(d.a), j=o.indexOf(d.b); [o[i],o[j]]=[o[j],o[i]]; S.tie[d.swp]=o; save(); render(); return; }
+  if(d.swt){ const o=S.third.split(""), i=o.indexOf(d.swt), j=o.indexOf(d.b); [o[i],o[j]]=[o[j],o[i]]; S.third=o.join(""); save(); render(); return; }
+  if(d.ko){
+    S.ko[d.ko] = S.ko[d.ko]===d.t ? undefined : d.t;
+    save();
+    const [a,b]=teams(d.ko); const r=KOI[d.ko].r;
+    render();
+    // on phone, jump to next round once the current one is fully picked
+    if(matchMedia("(max-width:760px)").matches && r!=="F" && roundIds(r).every(winner)){
+      const nxt=ROUNDS[ROUNDS.findIndex(x=>x[0]===r)+1][0];
+      setTimeout(()=>{ curRound=nxt; renderKO(); document.getElementById("rounds").scrollIntoView({behavior:"smooth"}); },350);
+    }
+    return;
+  }
+});
+document.getElementById("name").addEventListener("input",e=>{ MINE.name=e.target.value.slice(0,24); save(); });
+document.getElementById("share").onclick=share;
+document.getElementById("share2").onclick=share;
+document.getElementById("exitView").onclick=()=>{ history.replaceState(null,"",location.pathname+location.search); readHash(); scrollTo(0,0); };
+document.getElementById("auto").onclick=()=>{
+  const rk=c=>STRENGTH.indexOf(c);
+  for(const m of PM){
+    if(S.pm[m.id]?.r) continue;
+    const homeFav = rk(m.h)<rk(m.a), gap=Math.abs(rk(m.h)-rk(m.a)), s={r:homeFav?"h":"a"};
+    if(gap>=5){ if(homeFav) s.boh=true; else s.boa=true; }
+    if(gap<=3){ if(homeFav) s.bda=true; else s.bdh=true; }
+    S.pm[m.id]=s;
+  }
+  for(const k of KO){ if(winner(k.id)) continue; const [a,b]=teams(k.id); if(a&&b) S.ko[k.id]= rk(a)<rk(b)?a:b; }
+  save(); curRound=null; render(); toast("Matchs vides remplis avec les favoris");
+};
+const rb=document.getElementById("reset"); let armed=null;
+rb.onclick=()=>{
+  if(!armed){ rb.textContent="Confirmer ?"; armed=setTimeout(()=>{rb.textContent="Tout effacer";armed=null;},3000); return; }
+  clearTimeout(armed); armed=null; rb.textContent="Tout effacer";
+  const n=MINE.name; MINE=fresh(); MINE.name=n; S=MINE; save(); curRound=null; render(); toast("Pronos effacés");
+};
+window.addEventListener("hashchange",readHash);
+
+// ---------- install / offline ----------
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+const isMobile = matchMedia("(max-width:760px)").matches || isIOS || /android/i.test(navigator.userAgent);
+let dismissed=false; try{ dismissed = localStorage.getItem(KEY+"-hint")==="1"; }catch(e){}
+const inst=document.getElementById("install"), instTxt=document.getElementById("installTxt"), instBtn=document.getElementById("installBtn");
+if(!standalone && isMobile && !dismissed){
+  instTxt.innerHTML = isIOS
+    ? "📲 Ajoute l'app à ton écran d'accueil pour garder tes pronos : bouton <b>Partager</b> puis <b>Sur l'écran d'accueil</b>."
+    : "📲 Installe l'app sur ton téléphone pour garder tes pronos.";
+  inst.classList.add("show");
+}
+let deferred=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; instBtn.classList.remove("hidden"); });
+instBtn.onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; inst.classList.remove("show"); };
+document.getElementById("installX").onclick=()=>{ inst.classList.remove("show"); try{localStorage.setItem(KEY+"-hint","1");}catch(e){} };
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+readHash();
+</script>
+</body>
+</html>
